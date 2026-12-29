@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { catalogue } from "./catalogue";
+import { BarreFiltres } from "./components/BarreFiltres";
 import { Catalogue } from "./components/Catalogue";
 import { Entete } from "./components/Entete";
 import { Panier } from "./components/Panier";
@@ -32,24 +33,12 @@ export default function App() {
       <Entete nombreArticles={nombreArticles(panier)} />
       <main className="page">
         <section>
-          <div className="filtres">
-            <input
-              type="search"
-              value={recherche}
-              onChange={(e) => setRecherche(e.target.value)}
-              placeholder="Rechercher un produit"
-            />
-            <select
-              value={categorie}
-              onChange={(e) => setCategorie(e.target.value)}
-            >
-              <option value="toutes">Toutes les catégories</option>
-              <option value="vetements">Vêtements</option>
-              <option value="chaussures">Chaussures</option>
-              <option value="accessoires">Accessoires</option>
-              <option value="maison">Maison</option>
-            </select>
-          </div>
+          <BarreFiltres
+            recherche={recherche}
+            categorie={categorie}
+            onRechercheChange={setRecherche}
+            onCategorieChange={setCategorie}
+          />
           <Catalogue produits={produitsAffiches} onAjouter={handleAjouter} />
         </section>
         <Panier lignes={panier} onRetirer={handleRetirer} />
